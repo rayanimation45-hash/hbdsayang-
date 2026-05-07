@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplop Ucapan</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    /* BACKGROUND BARU: HITAM KE ABU-ABU */
+    background: linear-gradient(to bottom, #000000, #808080);
+    font-family:Arial;
+    overflow:hidden;
+}
+
+/* ⭐ BINTANG */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation: naik linear infinite, kedip 2s infinite;
+}
+
+@keyframes naik{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-10vh); }
+}
+
+@keyframes kedip{
+    0%,100%{ opacity:0.2; }
+    50%{ opacity:1; }
+}
+
+/* AMPLOP */
+.envelope{
+    width:420px;
+    height:280px;
+    position:relative;
+    cursor:pointer;
+    perspective:1000px;
+    z-index:2;
+}
+
+.body{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e91e63;
+    border-radius:15px;
+    z-index:1;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#c2185b;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    z-index:3;
+    transform-origin:top;
+    transition:transform 0.6s ease;
+}
+
+/* 💌 SURAT */
+.letter{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, 50%);
+    
+    width:90%;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+
+    opacity:0;
+    transition:0.5s ease;
+
+    z-index:5;
+}
+
+/* 🕒 WAKTU */
+.created-time{
+    position:absolute;
+    bottom:10px;
+    left:15px;
+    font-size:11px;
+    color:#888;
+}
+
+/* DARI */
+.from{
+    margin-top:10px;
+    text-align:right;
+    font-style:italic;
+    color:#555;
+}
+
+/* 🤍 LOVE DI ATAS KELUPAK / SEGITIGA */
+.envelope-heart{
+    position:absolute;
+    top:35px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:3rem;
+    z-index:4;
+    pointer-events:none;
+    transform-origin:top;
+    transition:transform 0.6s ease;
+}
+
+/* ANIMASI KETIKA DIBUKA */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .envelope-heart{
+    transform:translateX(-50%) rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translate(-50%, -50%);
+    opacity:1;
+}
+</style>
+
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="body"></div>
+    
+    <!-- 🤍 LOVE YANG IKUTAN PUTAR -->
+    <div class="envelope-heart">🤍</div>
+
+    <div class="letter">
+        🤍Selamat ulang tahun Ganteng ku🤍<br><br>
+        selamat ulang tahun ganteng ku semoga panjang umur sehat selalu dan selalu banyak rejeki semoga makin ganteng dan selalu sayang aku love you ganteng ku💖
+        <br><br>
+        <div class="from">Dari: Devi cantik</div>
+        <div class="created-time" id="createdTime"></div>
+    </div>
+</div>
+
+<!-- 🎵 LAGU DARI FILE HP KAMU -->
+<audio id="lagu" loop>
+  <source src="content://media/external/downloads/1000693154" type="audio/mpeg">
+
+
+<script>
+window.onload = function () {
+
+    const envelope = document.getElementById("envelope");
+    const audio = document.getElementById("lagu");
+
+    if (envelope) {
+        envelope.addEventListener("click", function () {
+            envelope.classList.toggle("open");
+            audio.play(); // Mainkan lagu dari file download HP
+        });
+    }
+
+    // ⭐ BINTANG
+    const starsContainer = document.querySelector(".stars");
+    for (let i = 0; i < 80; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.left = Math.random() * 100 + "vw";
+        let size = Math.random() * 3 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.animationDuration = (Math.random() * 5 + 5) + "s, 2s";
+        starsContainer.appendChild(star);
+    }
+
+    // 🕒 WAKTU FIX
+    let waktuDibuat = "kamis 7 Mei 17.22.39";
+    document.getElementById("createdTime").innerHTML = "dibuat: " + waktuDibuat;
+};
+</script>
+
+</body>
+</html>
